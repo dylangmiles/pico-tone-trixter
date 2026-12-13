@@ -13,3 +13,5 @@ end
 
 # Ruby 3+ no longer ships webrick as a default gem; `jekyll serve` needs it.
 gem "webrick"
+# Ruby 3.4 dropped bigdecimal from the default gems; liquid 4 requires it.
+gem "bigdecimal"
