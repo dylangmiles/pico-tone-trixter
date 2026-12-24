@@ -1,8 +1,8 @@
 # Redirect-only site.
 #
-# The Tone Trixter build log moved to https://dylangmiles.github.io/tone-trixter/
-# on 2026-08-13 (repo: dylangmiles/tone-trixter) so it could span both the RP2350
-# and Daisy Seed3 builds instead of living inside one firmware repo.
+# The build log moved out of this repo on 2026-08-13 (to dylangmiles/tone-trixter)
+# so it could span both the RP2350 and Daisy Seed3 builds, and on 2026-12-24 to its
+# own domain, https://tonetrixie.com/. The stubs point straight at the new domain.
 #
 # What remains here:
 #   redirects/  — permalink stubs for every old URL, pointing at the new site
@@ -14,9 +14,9 @@
 # and every old link dies. GitHub cannot redirect a Pages URL server-side — only
 # a live site can serve the redirect.
 
-title: Tone Trixter (moved)
+title: Tone Trixie (moved)
 description: >-
-  This build log has moved to https://dylangmiles.github.io/tone-trixter/
+  This build log has moved to https://tonetrixie.com/
 author: Dylan Miles
 
 url: "https://dylangmiles.github.io"
@@ -25,8 +25,9 @@ baseurl: "/pico-tone-trixter"
 theme: minima
 
 # jekyll-sitemap deliberately dropped: the old site must not publish a sitemap
-# competing with the new one in search. Every stub also carries robots noindex
-# and a canonical pointing at the new URL.
+# competing with the new one in search. Every stub carries a canonical pointing at
+# the new URL and NO robots noindex (removed in 5f0a229): noindex stopped Google
+# following the stubs to the new site. Keep them indexable.
 plugins:
   - jekyll-seo-tag
 
