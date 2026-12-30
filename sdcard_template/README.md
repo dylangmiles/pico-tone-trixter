@@ -3,7 +3,7 @@
 > last layout the RP2350 build was tested with and is kept so that firmware still has a matching card.
 > Do not edit it; edit the Daisy one.
 
-# Tone Trixter — SD card template
+# Tone Trixie — SD card template
 
 Drag the **`tonetrix/`** folder onto the root of a FAT32-formatted microSD card, so
 the card ends up with:

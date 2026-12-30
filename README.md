@@ -1,13 +1,15 @@
-# Tone Trixter
+# Tone Trixie — RP2350 (V1 prototype)
 
 A guitar pedal that makes a piezo pickup sound like a studio microphone — in real-time, on a $7 chip.
 
 **Build log & demos:** [tonetrixie.com](https://tonetrixie.com/) ·
 **Video:** [Building a DIY acoustic guitar pedal for great tone](https://www.youtube.com/watch?v=BtMPneFSfpQ)
 
-Piezo pickups are cheap and reliable but have a characteristic harsh, nasal "quack" that EQ alone can't fix. Tone Trixter applies an **acoustic body impulse response** (IR) to the live piezo signal using FFT convolution, transforming it to match a condenser microphone placed in front of the same guitar.
+Piezo pickups are cheap and reliable but have a characteristic harsh, nasal "quack" that EQ alone can't fix. Tone Trixie applies an **acoustic body impulse response** (IR) to the live piezo signal using FFT convolution, transforming it to match a condenser microphone placed in front of the same guitar.
 
-**Status:** V1 prototype **built and gigging** — the full chain (piezo buffer → ES8388 codec → dual-core 2048-tap IR convolution → EQ/compressor → DAC) runs on battery in an enclosure, at 7.1 ms end-to-end latency, and has survived live performance. Current work: an OPA1642 op-amp front end (replacing the JFET buffer) and per-pickup tuning.
+**Status: frozen (V1 prototype).** This build proved the idea — the full chain (piezo buffer → ES8388 codec → dual-core 2048-tap IR convolution → EQ/compressor → DAC) ran on battery in an enclosure at 7.1 ms end-to-end latency, and survived live performance. Development moved to the **[Daisy Seed3 build](https://github.com/dylangmiles/daisy-tone-trixter)** (3.06 ms latency, its own PCB, a second input, USB audio). This repo is kept as a working reference and is no longer updated.
+
+> The repo name still says *tone-trixter*: the project's older name, kept so existing links work.
 
 ---
 
@@ -86,7 +88,7 @@ The RP2350's hardware FPU delivers approximately 24× speedup on the tail convol
 
 IRs are captured by recording the guitar simultaneously through the piezo and a condenser microphone (no effects on either channel), then computing the transfer function via deconvolution.
 
-See [docs/ir_capture_guide.md](docs/ir_capture_guide.md) for the full methodology.
+The build log covers the method, and how [Tone Trixie Studio](https://tonetrixie.com/episodes/2026-12-studio/) now builds the IR from a recording.
 
 Available IRs (2048 samples @ 48 kHz, NT1-A condenser, UA Gigcaster 8):
 
@@ -177,10 +179,8 @@ Six automated checks run: output length, signal modification, spectral shape, an
 
 ## Project Documentation
 
-- **[Build log (GitHub Pages)](https://tonetrixie.com/)** — the episode-by-episode story, with audio and video
-- [docs/ir_capture_guide.md](docs/ir_capture_guide.md) — IR capture methodology
-- [docs/wiring.md](docs/wiring.md) — wiring notes
-- [sdcard_template/](sdcard_template/) — seed an SD card with presets + IRs
+- **[Build log (tonetrixie.com)](https://tonetrixie.com/)** — the episode-by-episode story, with audio and video
+- [sdcard_template/](sdcard_template/) — seed an SD card with presets + IRs (frozen; the live template is in the Daisy repo)
 
 ---
 
